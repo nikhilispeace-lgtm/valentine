@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One Question 😼</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffe6ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, Arial, sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 360px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        .buttons {
+            position: relative;
+            height: 120px;
+        }
+
+        button {
+            position: absolute;
+            padding: 12px 18px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+            left: 20px;
+            bottom: 10px;
+        }
+
+        #no {
+            background: #ddd;
+            right: 20px;
+            bottom: 10px;
+        }
+
+        .shake {
+            animation: shake 0.25s;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            50% {
+                transform: translateX(6px);
+            }
+
+            75% {
+                transform: translateX(-6px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1 id="text">Will you be my Valentine? 💘</h1>
+
+        <img id="cat"
+             src="https://media.makeameme.org/created/will-you-be-313d9aef82.jpg" />
+
+        <div class="buttons">
+            <button id="yes">Yes</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+
+    <script>
+    let yesCount = 0;
+    let noCount = 0;
+
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const text = document.getElementById("text");
+    const cat = document.getElementById("cat");
+
+    yes.onclick = () => {
+      yesCount++;
+
+      if (yesCount === 1) {
+        yes.classList.add("shake");
+        moveRandom(yes);
+          cat.src = "https://i.chzbgr.com/full/10397022464/hFA665988/love";
+        setTimeout(() => yes.classList.remove("shake"), 300);
+      } else {
+          // real YES
+          text.innerText = "Yayyy 💖 Valentine secured!";
+          cat.src = "https://i.chzbgr.com/full/10467107584/h4DEE7535/intimacy-being-silly-together";
+
+          yes.style.display = "none";
+          no.style.display = "none";
+      }
+    };
+
+    no.onclick = () => {
+      noCount++;
+
+      if (noCount === 1) {
+          cat.src = "https://i.pinimg.com/236x/6c/03/12/6c0312bcabd29adaba9971bc6aab0422.jpg"
+        text.innerText = "Are you sure? 🥺";
+          cat.src = "https://media.tenor.com/Obrf_cJziQ8AAAAM/milk-cat-cat.gif";
+
+        setTimeout(() => {
+          text.innerText = "SIKE 😏 That means YES ❤️";
+            cat.src = "https://media.tenor.com/-V7RYMaCnmwAAAAM/cat.gif";
+          no.style.display = "none";
+        }, 2000);
+      }
+    };
+
+    function moveRandom(btn) {
+      const x = Math.random() * 200;
+      const y = Math.random() * 60;
+      btn.style.left = x + "px";
+      btn.style.bottom = y + "px";
+    }
+    </script>
+</body>
+</html>
